@@ -36,6 +36,10 @@ Place the extracted `2022_2023_FemRespData.csv` file in `data/raw/`. Raw data ar
 pcos-health-analysis/
 ├── data/
 │   └── raw/
+├── frontend/
+│   ├── index.html
+│   ├── script.js
+│   └── styles.css
 ├── src/
 │   └── inspect_data.py
 ├── .gitignore

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PCOS Health Analysis Report</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Report sections">
+        <a href="#overview">Overview</a>
+        <a href="#data">Data</a>
+        <a href="#columns">Columns</a>
+        <a href="#methods">Methods</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NSFG 2022-2023 public-use analysis</p>
+          <h1>PCOS Patterns and Care Gaps in U.S. Women</h1>
+          <p class="lead">
+            This project estimates the prevalence of reported prior PCOS
+            diagnosis among U.S. women ages 20-49 and studies which demographic,
+            metabolic, reproductive, and healthcare-access characteristics are
+            associated with it.
+          </p>
+        </div>
+      </section>
+
+      <section class="overview-section" id="overview">
+        <div class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2>Why this study matters</h2>
+        </div>
+        <div class="overview-grid">
+          <article>
+            <h3>Why we are doing it</h3>
+            <p>
+              PCOS can affect menstrual health, metabolic health, fertility, and
+              healthcare use, but diagnosis and access to care are not always
+              evenly distributed. This analysis looks for patterns in who
+              reports a prior PCOS diagnosis and whether care barriers appear
+              alongside those patterns.
+            </p>
+          </article>
+          <article>
+            <h3>What we want to learn</h3>
+            <p>
+              The study asks whether reported prior PCOS diagnosis is associated
+              with age, race and Hispanic origin, education, poverty level,
+              insurance status, cost-related care delays, BMI category, diabetes
+              history, menstrual history, infertility, fecundity, and
+              pregnancy-related care.
+            </p>
+          </article>
+          <article>
+            <h3>End goal</h3>
+            <p>
+              The end goal is a clear, reproducible report that estimates PCOS
+              prevalence for U.S. women ages 20-49 and identifies measurable
+              care gaps. The report should support public-health interpretation,
+              not individual diagnosis.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-grid" id="data">
+        <div class="section-intro">
+          <p class="eyebrow">Data source</p>
+          <h2>National Survey of Family Growth</h2>
+          <p>
+            The analysis uses the 2022-2023 NSFG Female Respondent Public-Use
+            File from the National Center for Health Statistics. The current raw
+            CSV has 5,586 rows and 1,912 columns.
+          </p>
+        </div>
+        <div class="data-flow" aria-label="Dataset flow">
+          <div class="flow-step">
+            <span>Raw file</span>
+            <strong>5,586 respondents</strong>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-step selected">
+            <span>Age filter</span>
+            <strong>20-49 years</strong>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-step">
+            <span>Analysis sample</span>
+            <strong>4,855 rows</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="insights">
+        <article>
+          <h2>Main Goal</h2>
+          <p>
+            The main goal is to describe patterns in reported prior PCOS
+            diagnosis and identify care gaps that may be associated with
+            socioeconomic status, health insurance, medical cost barriers,
+            metabolic health, and reproductive history.
+          </p>
+        </article>
+        <article>
+          <h2>Outcome Definition</h2>
+          <p>
+            The outcome is <code>PCOS</code>: whether a respondent reports ever
+            being told by a healthcare provider that she had polycystic ovarian
+            syndrome. This is not a clinical diagnosis tool.
+          </p>
+        </article>
+        <article>
+          <h2>Survey Design</h2>
+          <p>
+            Population estimates must use <code>WGT2022_2023</code>,
+            <code>VEST</code>, and <code>VECL</code> so the analysis respects
+            the NSFG complex survey design.
+          </p>
+        </article>
+      </section>
+
+      <section class="chart-section" aria-labelledby="pcos-chart-title">
+        <div>
+          <p class="eyebrow">Current raw check</p>
+          <h2 id="pcos-chart-title">Unweighted PCOS Responses, Ages 20-49</h2>
+          <p>
+            These counts are an early validation check from the raw file.
+            Weighted estimates will be calculated later with the survey design
+            fields.
+          </p>
+        </div>
+        <div class="bar-chart" id="pcos-chart"></div>
+      </section>
+
+      <section class="columns-section" id="columns">
+        <div class="section-heading">
+          <p class="eyebrow">Column plan</p>
+          <h2>What columns are we using and why?</h2>
+          <p>
+            The first analysis pass focuses on a small, interpretable set of
+            fields tied directly to the research question.
+          </p>
+        </div>
+        <div class="column-toolbar" aria-label="Column category filters">
+          <button class="filter active" type="button" data-filter="all">
+            All
+          </button>
+          <button class="filter" type="button" data-filter="identity">
+            Identity
+          </button>
+          <button class="filter" type="button" data-filter="access">
+            Access
+          </button>
+          <button class="filter" type="button" data-filter="health">
+            Health
+          </button>
+          <button class="filter" type="button" data-filter="reproductive">
+            Reproductive
+          </button>
+          <button class="filter" type="button" data-filter="design">
+            Survey design
+          </button>
+        </div>
+        <div class="column-grid" id="column-grid"></div>
+      </section>
+
+      <section class="methods" id="methods">
+        <div class="section-heading">
+          <p class="eyebrow">Analysis guardrails</p>
+          <h2>How the report should be interpreted</h2>
+        </div>
+        <div class="method-list">
+          <div>
+            <span class="method-index">01</span>
+            <p>Use "associated with" language, not causal language.</p>
+          </div>
+          <div>
+            <span class="method-index">02</span>
+            <p>Describe the outcome as reported prior PCOS diagnosis.</p>
+          </div>
+          <div>
+            <span class="method-index">03</span>
+            <p>
+              Use weights, strata, and clusters before making population-level
+              claims.
+            </p>
+          </div>
+          <div>
+            <span class="method-index">04</span>
+            <p>
+              Reconcile the 4,855 current sample count with the 4,856 CDC
+              benchmark before final reporting.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>PCOS Health Analysis - project report frontend</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
