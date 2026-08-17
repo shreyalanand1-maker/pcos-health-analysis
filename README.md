@@ -8,16 +8,6 @@ Estimate the prevalence of self-reported prior PCOS diagnosis among U.S. women a
 
 The outcome is a reported prior diagnosis (`PCOS`), not a clinical diagnosis. All population estimates must use `WGT2022_2023`, `VEST`, and `VECL` to account for the complex survey design.
 
-## Day 1 status
-
-- [x] Confirmed official public-use dataset and analysis population
-- [x] Confirmed PCOS outcome and candidate variables
-- [x] Defined benchmark: 4,856 respondents ages 20–49; weighted PCOS prevalence 8.7%
-- [x] Created reproducible project structure
-- [ ] Download and unzip the official Female Respondent CSV
-- [ ] Run `python src/inspect_data.py`
-- [ ] Confirm outcome codes and missing-value codes from the codebook
-
 ## Data source
 
 National Center for Health Statistics, National Survey of Family Growth, 2022–2023.
