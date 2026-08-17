@@ -1,0 +1,24 @@
+variable,role,official_label,day_1_status
+CASEID,identifier,Respondent ID number,confirmed
+AGER,inclusion_and_predictor,Respondent age at interview recode,confirmed
+PCOS,outcome,Ever told she has polycystic ovarian syndrome,confirmed
+PCOSSYMP_1:PCOSSYMP_7,descriptive,Basis of PCOS diagnosis mentions,confirmed
+HISPRACE2,predictor,Race and Hispanic origin recode,confirmed
+HIEDUC,predictor,Highest completed education recode,confirmed
+POVERTY,predictor,Family income as percent of federal poverty threshold,confirmed
+CURR_INS,predictor,Current health insurance coverage status,confirmed
+MED_COST,predictor,Did not see doctor because of cost in last 12 months,confirmed
+BMICAT,predictor,Body mass index category,confirmed
+DIABETES,predictor,Ever diagnosed with diabetes,confirmed
+GESTDIAB,predictor,Timing of diabetes relative to pregnancy,confirmed
+OVUPROB,predictor,Ever diagnosed with ovulation or menstrual problems,confirmed
+MENSREG,predictor,Time after menarche until periods became regular,confirmed
+MENARCHE,predictor,Age at first menstrual period,confirmed
+INFERT,reproductive_outcome,Infertility status recode,confirmed
+FECUND,reproductive_outcome,Fecundity status recode,confirmed
+HLPPRG,care_outcome,Ever received medical help to get pregnant,confirmed
+PARITY,predictor,Number of live births,confirmed
+WGT2022_2023,survey_design,Final survey weight,confirmed
+VEST,survey_design,Variance estimation stratum,confirmed
+VECL,survey_design,Variance estimation cluster,confirmed
+
