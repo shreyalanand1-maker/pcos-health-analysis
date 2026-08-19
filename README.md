@@ -31,6 +31,8 @@ pcos-health-analysis/
 │   ├── script.js
 │   └── styles.css
 ├── src/
+│   ├── clean_data.py
+│   ├── config.py
 │   └── inspect_data.py
 ├── .gitignore
 ├── README.md
@@ -45,6 +47,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python src/inspect_data.py
+python src/clean_data.py
 ```
 
 ## Required reporting language

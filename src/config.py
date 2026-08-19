@@ -1,0 +1,25 @@
+"""Shared project configuration for the PCOS analysis scripts."""
+
+ANALYSIS_COLUMNS = [
+    "CaseID",
+    "AGER",
+    "PCOS",
+    "HISPRACE2",
+    "HIEDUC",
+    "POVERTY",
+    "CURR_INS",
+    "MED_COST",
+    "BMIcat",
+    "DIABETES",
+    "GESTDIAB",
+    "OVUPROB",
+    "MENSREG",
+    "MENARCHE",
+    "INFERT",
+    "FECUND",
+    "HLPPRG",
+    "PARITY",
+    "WGT2022_2023",
+    "VEST",
+    "VECL",
+]

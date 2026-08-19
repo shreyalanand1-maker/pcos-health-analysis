@@ -9,35 +9,11 @@ ID uniqueness, and prints the unweighted PCOS response frequencies.
 from pathlib import Path
 import pandas as pd
 
+# Shared list of raw NSFG columns planned for the PCOS analysis.
+from config import ANALYSIS_COLUMNS
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = PROJECT_ROOT / "data/raw/NSFG-2022-2023-FemRespPUFData/NSFG_2022_2023_FemRespPUFData.csv"
-
-"""
-CORE_COLUMNS is the checklist of dataset fields this script expects to find before doing the PCOS analysis. So CORE_COLUMNS is the list of main columns that will be used for analysis.
-"""
-CORE_COLUMNS = [
-    "CaseID",
-    "AGER",
-    "PCOS",
-    "HISPRACE2",
-    "HIEDUC",
-    "POVERTY",
-    "CURR_INS",
-    "MED_COST",
-    "BMIcat",
-    "DIABETES",
-    "GESTDIAB",
-    "OVUPROB",
-    "MENSREG",
-    "MENARCHE",
-    "INFERT",
-    "FECUND",
-    "HLPPRG",
-    "PARITY",
-    "WGT2022_2023",
-    "VEST",
-    "VECL",
-]
 
 
 def main() -> None:
@@ -48,7 +24,7 @@ def main() -> None:
         )
 
     pcos_data = pd.read_csv(DATA_PATH, low_memory=False)
-    missing_columns = sorted(set(CORE_COLUMNS) - set(pcos_data.columns))
+    missing_columns = sorted(set(ANALYSIS_COLUMNS) - set(pcos_data.columns))
     women_20_49 = pcos_data.loc[pcos_data["AGER"].between(20, 49)].copy()
 
     print("*********************************************************")

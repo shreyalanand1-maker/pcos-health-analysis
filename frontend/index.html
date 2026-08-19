@@ -11,6 +11,7 @@
       <nav class="nav" aria-label="Report sections">
         <a href="#overview">Overview</a>
         <a href="#data">Data</a>
+        <a href="#cleaning">Cleaning</a>
         <a href="#columns">Columns</a>
         <a href="#methods">Methods</a>
       </nav>
@@ -135,6 +136,22 @@
           </p>
         </div>
         <div class="bar-chart" id="pcos-chart"></div>
+      </section>
+
+      <section class="cleaning-section" id="cleaning" aria-labelledby="cleaning-title">
+        <div class="section-heading">
+          <p class="eyebrow">Cleaning step</p>
+          <h2 id="cleaning-title">How the PCOS Outcome Is Recoded</h2>
+          <p>
+            The cleaned file keeps respondents with definite yes/no answers for
+            the main outcome and treats unknown, refused, and missing responses
+            as missing outcome values.
+          </p>
+        </div>
+        <div class="recode-panel">
+          <h3>Raw <code>PCOS</code> to clean <code>pcos_diagnosis</code></h3>
+          <div class="recode-list" id="recode-list"></div>
+        </div>
       </section>
 
       <section class="columns-section" id="columns">

@@ -6,6 +6,14 @@ const pcosResponses = [
   { label: "Missing", count: 1, className: "missing" },
 ];
 
+const pcosRecodeRules = [
+  { raw: "1.0", meaning: "Yes", clean: "1", status: "Kept" },
+  { raw: "5.0", meaning: "No", clean: "0", status: "Kept" },
+  { raw: "8.0", meaning: "Don't know", clean: "Missing", status: "Excluded from outcome analysis" },
+  { raw: "9.0", meaning: "Refused", clean: "Missing", status: "Excluded from outcome analysis" },
+  { raw: "NaN", meaning: "Missing/not recorded", clean: "Missing", status: "Excluded from outcome analysis" },
+];
+
 const columns = [
   {
     name: "CaseID",
@@ -155,6 +163,21 @@ function renderChart() {
     .join("");
 }
 
+function renderRecodeRules() {
+  const list = document.querySelector("#recode-list");
+
+  list.innerHTML = pcosRecodeRules
+    .map((rule) => `
+      <div class="recode-row">
+        <span class="raw-code">${rule.raw}</span>
+        <span>${rule.meaning}</span>
+        <span class="clean-code">${rule.clean}</span>
+        <span class="status">${rule.status}</span>
+      </div>
+    `)
+    .join("");
+}
+
 function renderColumns(filter = "all") {
   const grid = document.querySelector("#column-grid");
   const visibleColumns = filter === "all"
@@ -183,4 +206,5 @@ document.querySelectorAll(".filter").forEach((button) => {
 });
 
 renderChart();
+renderRecodeRules();
 renderColumns();
